@@ -1,0 +1,80 @@
+{
+  "batch_bs_1m": {
+    "scalar_ms": 79.26,
+    "avx2_ms": 16.25,
+    "avx2_omp_ms": 5.968,
+    "scalar_mops": 12.62,
+    "avx2_mops": 61.52,
+    "avx2_omp_mops": 167.6,
+    "numpy_ms": 114.71441533346176,
+    "numpy_mops": 8.717300237229242
+  },
+  "aad_scaling": [
+    {
+      "assets": 1,
+      "greeks": 3,
+      "aad_ms": 2.865,
+      "bump_ms": 2.216,
+      "speedup": 0.7733
+    },
+    {
+      "assets": 5,
+      "greeks": 11,
+      "aad_ms": 6.399,
+      "bump_ms": 14.89,
+      "speedup": 2.327
+    },
+    {
+      "assets": 10,
+      "greeks": 21,
+      "aad_ms": 8.593,
+      "bump_ms": 58.1,
+      "speedup": 6.761
+    },
+    {
+      "assets": 25,
+      "greeks": 51,
+      "aad_ms": 17.44,
+      "bump_ms": 313.2,
+      "speedup": 17.96
+    },
+    {
+      "assets": 50,
+      "greeks": 101,
+      "aad_ms": 50.35,
+      "bump_ms": 1225,
+      "speedup": 24.33
+    }
+  ],
+  "qmc_asian": [
+    {
+      "n_paths": 1024,
+      "prng_se": 0.32936,
+      "cv_se": 0.0165008,
+      "qmc_cv_err": 0.00657577
+    },
+    {
+      "n_paths": 4096,
+      "prng_se": 0.166474,
+      "cv_se": 0.00822751,
+      "qmc_cv_err": 0.00284283
+    },
+    {
+      "n_paths": 16384,
+      "prng_se": 0.0834038,
+      "cv_se": 0.0043073,
+      "qmc_cv_err": 0.00176336
+    },
+    {
+      "n_paths": 65536,
+      "prng_se": 0.0418588,
+      "cv_se": 0.00214663,
+      "qmc_cv_err": 0.000602241
+    }
+  ],
+  "pde_barrier": {
+    "pde": 3.79902,
+    "exact": 3.79925,
+    "runtime_ms": 2.04025
+  }
+}

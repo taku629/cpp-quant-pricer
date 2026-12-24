@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build
+
+      - name: Release build & test
+        run: |
+          cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DQP_MARCH_NATIVE=OFF
+          cmake --build build-release
+          ctest --test-dir build-release --output-on-failure -V
+
+      - name: ASan + UBSan test
+        run: |
+          cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DQP_ENABLE_SANITIZERS=ON -DQP_MARCH_NATIVE=OFF
+          cmake --build build-asan --target test_aad test_mc_qmc_simd test_pde
+          ctest --test-dir build-asan --output-on-failure
