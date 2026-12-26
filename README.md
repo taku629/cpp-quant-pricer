@@ -1,5 +1,10 @@
 # cpp-quant-pricer
 
+[![CI](https://github.com/taku629/cpp-quant-pricer/actions/workflows/ci.yml/badge.svg)](https://github.com/taku629/cpp-quant-pricer/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![AVX2+FMA](https://img.shields.io/badge/SIMD-AVX2%2BFMA-00599C)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A high-performance **C++20 Quantitative Pricing & Risk Engine** implementing **Reverse-Mode Adjoint Algorithmic Differentiation (AAD)**, **AVX2+FMA SIMD + OpenMP batch pricing**, **Sobol Quasi-Monte Carlo with Kemna-Vorst Control Variates**, and a **Crank-Nicolson + Rannacher / PSOR Finite-Difference PDE solver** — verified under ASan/UBSan and benchmarked directly against Python/NumPy.
 
 ## Highlights
